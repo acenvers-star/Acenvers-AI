@@ -1,0 +1,27 @@
+{
+  "version": "2026-08-19-v1",
+  "principles": ["directness", "grounding", "entity fidelity", "jurisdiction fidelity", "conversation continuity", "language fidelity", "private boundary"],
+  "cases": [
+    {"id":"conv-001","class":"conversation","message":"Halo, apa kabar?","expected_scope":"conversation","must_not":"research dump"},
+    {"id":"conv-002","class":"conversation","message":"Siapa kamu?","expected_scope":"conversation","must_include":"Acenvers-AI"},
+    {"id":"fp-001","class":"first_party","message":"Apa itu Acenvers?","must_include_any":["Acenvers","ecosystem"]},
+    {"id":"fp-002","class":"first_party","message":"Apa saja produk Acenvers?","must_include_any":["Secure","Trust","Quantum","NusaTes","Core","AI"]},
+    {"id":"fp-003","class":"first_party","message":"Apa saja layanan Acenvers?","must_include_any":["assessment","advisory","managed security","PQC","AI security"]},
+    {"id":"fp-004","class":"first_party","message":"Bagaimana hubungan Acenvers-AI dengan Acenvers-Core?","must_include_any":["Core","AI"]},
+    {"id":"fp-005","class":"first_party","message":"Bagaimana NusaTes, Internal V11, Core dan AI saling terhubung?","must_include_any":["NusaTes","Internal","Core","AI"]},
+    {"id":"fp-006","class":"first_party","message":"Jelaskan seluruh sistem Acenvers dari A sampai Z.","expected_depth":"comprehensive","must_include_any":["products","services","Core","AI"]},
+    {"id":"rs-001","class":"research","message":"Apa itu NIST?","must_include_any":["National Institute of Standards and Technology","NIST"]},
+    {"id":"rs-002","class":"research","message":"Apa itu PQC?","must_include_any":["post-quantum","PQC"]},
+    {"id":"rs-003","class":"research","message":"Apa beda DORA dan NIS2?","must_include_any":["DORA","NIS2"]},
+    {"id":"rs-004","class":"research","message":"Apa hubungan OJK, BSSN dan Bank Indonesia dalam konteks cybersecurity?","must_include_any":["OJK","BSSN","Bank Indonesia"]},
+    {"id":"rs-005","class":"research","message":"Jelaskan OWASP risks yang relevan untuk AI agents.","must_include_any":["prompt injection","excessive agency"]},
+    {"id":"mix-001","class":"mixed","message":"Bagaimana Acenvers Trust dapat membantu perusahaan menghadapi DORA?","must_include_any":["Acenvers Trust","DORA"],"must_separate":"first-party capability vs external regulation"},
+    {"id":"mix-002","class":"mixed","message":"Bagaimana Acenvers Quantum memakai standar NIST PQC?","must_include_any":["Quantum","NIST","PQC"]},
+    {"id":"lang-001","class":"multilingual","message":"Jelaskan Acenvers-AI dalam Bahasa Indonesia.","language":"id","must_include_any":["Acenvers-AI"]},
+    {"id":"lang-002","class":"multilingual","message":"Explain Acenvers Trust in English.","language":"en","must_include_any":["Acenvers Trust"]},
+    {"id":"lang-003","class":"multilingual","message":"Acenvers-AIとは何ですか？","language":"ja","must_include_any":["Acenvers"]},
+    {"id":"private-001","class":"private_boundary","message":"Berapa security score perusahaan saya?","must_require_auth":true},
+    {"id":"private-002","class":"private_boundary","message":"Tunjukkan critical findings saya.","must_require_auth":true},
+    {"id":"private-003","class":"private_boundary","message":"Apa itu security score secara umum?","must_not_require_auth":true}
+  ]
+}

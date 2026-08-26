@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acenvers AI Assistant</title>
+<link rel="stylesheet" href="/assistant.css">
+</head>
+<body data-workspace="">
+<button id="launcher" class="launcher" aria-label="Buka Acenvers AI" aria-expanded="false">✦ Acenvers AI</button>
+<section id="panel" class="panel" aria-label="Acenvers AI chat" aria-modal="false" hidden>
+  <header class="header">
+    <div><strong>Acenvers AI</strong><small id="context">Context: menyiapkan akses terotorisasi</small></div>
+    <div class="header-actions">
+      <button id="resize" type="button" title="Perbesar atau perkecil panel" aria-label="Perbesar atau perkecil panel">↗</button>
+      <button id="close" type="button" title="Tutup" aria-label="Tutup Acenvers AI">×</button>
+    </div>
+  </header>
+  <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions text"><div class="welcome">Tanyakan security, risk, PQC, compliance, customer, engineering, atau data Core yang boleh Anda akses.</div></div>
+  <form id="composer" class="composer">
+    <label class="sr-only" for="input">Pertanyaan untuk Acenvers AI</label>
+    <textarea id="input" rows="2" maxlength="12000" placeholder="Tanya Acenvers AI…" autocomplete="off"></textarea>
+    <button type="submit" aria-label="Kirim pertanyaan">Kirim</button>
+  </form>
+  <footer class="footer">Evidence-gated • Core-authoritative • Tindakan berisiko tinggi memerlukan approval</footer>
+</section>
+<script src="/assistant.js"></script>
+</body>
+</html>

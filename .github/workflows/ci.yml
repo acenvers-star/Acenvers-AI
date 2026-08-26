@@ -1,0 +1,41 @@
+name: Acenvers-AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install
+        run: python -m pip install -e '.[test]'
+      - name: Lint
+        run: ruff check app tests
+      - name: Compile
+        run: python -m compileall -q app tests
+      - name: Tests
+        run: pytest
+      - name: Research catalog guard
+        run: python -c "import json; d=json.load(open('research/catalog.json')); assert d['documents']; assert all(x.get('trust_tier') == 'authoritative' for x in d['documents'])"
+      - name: UI asset guard
+        run: test -f app/web/assistant.html && test -f app/web/assistant.css && test -f app/web/assistant.js
+      - name: Runtime policy guard
+        run: python -c "from app.core.settings import settings; settings.validate_runtime(); assert settings.research_mode == 'approved_sources_only'; assert settings.require_evidence; assert settings.require_approval_for_high_risk_actions"
+      - name: Production model contract guard
+        run: |
+          set -euo pipefail
+          ! grep -q '^NUSEC_AI_MODEL_PROVIDER=stub$' .env.production.example
+          grep -q '^NUSEC_AI_MODEL_PROVIDER=REPLACE_WITH_PRODUCTION_PROVIDER$' .env.production.example
+          grep -q '^NUSEC_AI_MODEL_NAME=REPLACE_WITH_PRODUCTION_MODEL$' .env.production.example
+      - name: Legacy guard
+        run: |
+          test ! -e app/demo
+          ! grep -R "fake\|synthetic" app --line-number

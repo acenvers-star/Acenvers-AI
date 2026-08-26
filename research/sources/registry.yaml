@@ -1,0 +1,55 @@
+version: 1
+policy: approved_sources_only
+sources:
+  - source_id: nist-ai-rmf-1-0
+    publisher: NIST
+    title: Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+    url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10
+    jurisdiction: US/global
+    topics: [ai-risk-management, trustworthiness, governance, evaluation]
+    trust_tier: authoritative
+    verified_at: '2026-08-18'
+    active: true
+
+  - source_id: nist-ai-600-1
+    publisher: NIST
+    title: Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile
+    url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+    jurisdiction: US/global
+    topics: [generative-ai, ai-risk, lifecycle, evaluation, safety]
+    trust_tier: authoritative
+    verified_at: '2026-08-18'
+    active: true
+
+  - source_id: nist-ai-critical-infrastructure-profile-concept
+    publisher: NIST
+    title: AI RMF Critical Infrastructure Profile concept note
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    jurisdiction: US/global
+    sector: critical-infrastructure
+    topics: [ai-risk, critical-infrastructure, governance]
+    trust_tier: authoritative
+    verified_at: '2026-08-18'
+    active: true
+
+  - source_id: ojk-ai-governance-banking-2025
+    publisher: Otoritas Jasa Keuangan
+    title: Tata Kelola Kecerdasan Artifisial Perbankan Indonesia
+    url: https://ojk.go.id/id/Publikasi/Roadmap-dan-Pedoman/Perbankan/Pages/Tata-Kelola-Kecerdasan-Artifisial-Perbankan-Indonesia.aspx
+    jurisdiction: Indonesia
+    sector: banking
+    topics: [ai-governance, banking, risk-management, digital-resilience]
+    trust_tier: authoritative
+    verified_at: '2026-08-18'
+    active: true
+
+  - source_id: bi-pbi-2-2024
+    publisher: Bank Indonesia
+    title: PBI Nomor 2 Tahun 2024 - Keamanan Sistem Informasi dan Ketahanan Siber
+    url: https://www.bi.go.id/id/publikasi/peraturan/Pages/PBI_022024.aspx
+    jurisdiction: Indonesia
+    sector: payments
+    topics: [cyber-resilience, information-security, governance, incident-response, recovery]
+    trust_tier: authoritative
+    verified_at: '2026-08-18'
+    active: true
