@@ -1,9 +1,11 @@
-# Acenvers-AI Production Domains
+# Acenvers Testing Domains
 
-- Acenvers-AI API: https://ai.acenvers.com
-- Acenvers-Core API: https://api.acenvers.com
-- Public website origin: https://acenvers.com
-- Customer Console origin: https://app.acenvers.com
-- Internal Control Tower origin: https://internal.acenvers.com
+This is the single domain contract used while the platform is being verified end-to-end.
 
-The application is configured to use these production origins through the production environment contract. DNS/TLS/hosting can be activated later without changing the API contract.
+- Public website: https://acenvers-website.vercel.app
+- Customer Console: https://acenvers-customer.vercel.app
+- Internal Control Tower: https://acenvers-internal.vercel.app
+- Acenvers-Core API: https://acenvers-core-production.up.railway.app
+- Acenvers-AI API: https://acenvers-ai-production.up.railway.app
+
+All application configuration, OAuth callbacks, CORS allowlists, redirects, and smoke tests must use these testing hosts. Do not introduce the future .com hosts until an intentional production domain migration is executed as one coordinated change.
