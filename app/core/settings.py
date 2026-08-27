@@ -63,11 +63,12 @@ class Settings(BaseSettings):
             origins = {x.strip().rstrip("/").lower() for x in self.cors_allowed_origins_csv.split(",") if x.strip()}
             required_origins = {
                 "https://acenvers.com",
-                "https://app.acenvers.com",
-                "https://internal.acenvers.com",
+                "https://acenvers.netlify.app",
+                "https://customer-acenvers.netlify.app",
+                "https://internal-acenvers.netlify.app",
             }
             if not required_origins.issubset(origins):
-                raise RuntimeError("production AI CORS must include canonical Acenvers public, customer, and internal origins")
+                raise RuntimeError("production AI CORS must include the active Acenvers public, customer, and internal origins")
             if not self.require_evidence:
                 raise RuntimeError("production AI must require evidence")
             if not self.require_approval_for_high_risk_actions:
